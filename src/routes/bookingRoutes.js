@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { allBookings, cancelBooking, checkIn, createBooking, myBookings } from '../controllers/bookingController.js';
+import { adminOnly, protect } from '../middleware/auth.js';
+const router = Router();
+router.use(protect);
+router.post('/', createBooking);
+router.get('/mine', myBookings);
+router.patch('/:id/cancel', cancelBooking);
+router.get('/admin/all', adminOnly, allBookings);
+router.post('/check-in', adminOnly, checkIn);
+export default router;
